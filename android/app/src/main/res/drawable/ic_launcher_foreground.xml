@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pill capsule rotated 45 deg -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-45">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M42,30 h24 a12,12 0 0 1 12,12 v24 a12,12 0 0 1 -12,12 h-24 a12,12 0 0 1 -12,-12 v-24 a12,12 0 0 1 12,-12 z" />
+        <path
+            android:fillColor="#D9E6FF"
+            android:pathData="M30,54 h48 v12 a12,12 0 0 1 -12,12 h-24 a12,12 0 0 1 -12,-12 z" />
+    </group>
+    <!-- Small green check badge -->
+    <path
+        android:fillColor="#20B486"
+        android:pathData="M74,64 a10,10 0 1,0 0.01,0 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72.5,78 l-4,-4 1.6,-1.6 2.4,2.4 5.4,-5.4 1.6,1.6 z" />
+</vector>
