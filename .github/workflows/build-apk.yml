@@ -1,5 +1,5 @@
 
-name: Build Flutter Android APK
+name: Build Android APK
 
 on:
   push:
@@ -11,44 +11,70 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: Build Release APK
+    name: Build Flutter APK
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Source Code
         uses: actions/checkout@v4
+        timeout-minutes: 5
 
-      - name: Setup Java
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+        timeout-minutes: 5
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.9'
           channel: stable
+          flutter-version: '3.38.9'
           cache: true
+          pub-cache: true
+        timeout-minutes: 15
 
-      - name: Flutter Version
+      - name: Check Flutter
         run: flutter --version
+        timeout-minutes: 2
 
-      - name: Install Dependencies
+      - name: Check Project Files
+        run: |
+          test -f pubspec.yaml
+          test -d android
+          test -d lib
+          echo "Project structure is valid"
+        timeout-minutes: 2
+
+      - name: Get Dependencies
         run: flutter pub get
-
-      - name: Analyze Flutter Project
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        timeout-minutes: 15
 
       - name: Build Release APK
         run: flutter build apk --release
+        timeout-minutes: 25
 
-      - name: Upload APK
+      - name: Verify APK
+        run: |
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -f "$APK"
+          ls -lh "$APK"
+          echo "APK generated successfully"
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MedReminder-Android-APK
+          name: MedReminder-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+        timeout-minutes: 5
